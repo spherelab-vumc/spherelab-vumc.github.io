@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
-import { loadAll, roman, linkById, TYPE_LABEL, paperCount } from '../lib/data';
+import { loadAll, roman, linkById, TYPE_LABEL } from '../lib/data';
 
 const { people, programs, directions, pubs, memberKeys, piKey } = await loadAll();
 const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a);
@@ -16,8 +16,7 @@ const scholar = linkById('scholar');
         <p class="kicker">Publications</p>
         <h1>Publications</h1>
         <p class="lede">
-          <span class="count" data-count>{paperCount(pubs.length)}</span> publications. Lab members are
-          <span class="mk">highlighted</span>.{scholar && <> See also <a href={scholar.href} rel="noopener">{scholar.label}</a>.</>}
+          Lab members are <span class="mk">highlighted</span>.{scholar && <> See also <a href={scholar.href} rel="noopener">{scholar.label}</a>.</>}
         </p>
         <p class="marks-key"><span aria-hidden="true">†</span> co-first authors · <span aria-hidden="true">*</span> co-corresponding authors
         </p>
@@ -58,6 +57,7 @@ const scholar = linkById('scholar');
         </select>
       </label>
     </div>
+    <p class="matches" data-count aria-live="polite" hidden></p>
 
     {years.map((y) => (
       <section class="year" data-year={y}>
@@ -78,7 +78,7 @@ const scholar = linkById('scholar');
   const typeBtns = [...document.querySelectorAll<HTMLButtonElement>('button[data-type]')];
   const items = [...document.querySelectorAll<HTMLLIElement>('.pub')];
   const years = [...document.querySelectorAll<HTMLElement>('.year')];
-  const count = document.querySelector('[data-count]')!;
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
   const empty = document.querySelector<HTMLElement>('.empty')!;
 
   const pressed = (btns: HTMLButtonElement[], key: 'program' | 'type' | 'led') =>
@@ -104,8 +104,10 @@ const scholar = linkById('scholar');
       if (ok) n++;
     }
     years.forEach((y) => (y.hidden = !y.querySelector('.pub:not([hidden])')));
-    // Same rounding as paperCount() in src/lib/data.ts (that module reads files, so it can't load in the browser).
-    count.textContent = n >= 100 ? `${Math.floor(n / 10) * 10}+` : String(n);
+    // Show how many papers match only while a filter is in use; the full total is never displayed.
+    const filtering = !!(text || pr.length || ld.length || dir || ty.length || m);
+    count.hidden = !filtering || n === 0;
+    count.textContent = `${n} matching publication${n === 1 ? '' : 's'}`;
     empty.hidden = n > 0;
   }
   [...progBtns, ...typeBtns, ...ledBtns].forEach((b) =>
@@ -147,5 +149,6 @@ const scholar = linkById('scholar');
   @media (min-width: 900px) { .year { grid-template-columns: 7rem 1fr; } }
   .y { font-family: var(--mono); font-size: 1rem; font-weight: 500; color: var(--accent); padding-top: 1rem; position: sticky; top: 5rem; align-self: start; }
   .plain { list-style: none; padding: 0; margin: 0; }
+  .matches { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
   .empty { font-style: italic; color: var(--muted); padding: 2rem 0; }
 </style>

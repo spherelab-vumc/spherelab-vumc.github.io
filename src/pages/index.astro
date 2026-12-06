@@ -4,7 +4,7 @@ import PubItem from '../components/PubItem.astro';
 import TeamMosaic from '../components/TeamMosaic.astro';
 import FeaturedPapers from '../components/FeaturedPapers.astro';
 import { getCollection } from 'astro:content';
-import { site, loadAll, url, fmtMonth, roman, statValue, paperCount, homeSection, numberWord, programColor } from '../lib/data';
+import { site, loadAll, url, fmtMonth, roman, homeSection, numberWord, programColor } from '../lib/data';
 
 const all = await loadAll();
 const { programs, directions, pubs, memberKeys, piKey } = all;
@@ -35,12 +35,8 @@ const recent = pubs.filter((p) => p.type !== 'abstract' && p.labLed && !p.featur
       <div class="hero-team"><TeamMosaic /></div>
     </section>
 
-    <!-- Numbers -->
-    <ul class="numbers" aria-label="The lab in numbers">
-      {site.stats.map((s) => (
-        <li><span class="n">{statValue(s.value, all)}</span><span class="l">{s.label}</span></li>
-      ))}
-    </ul>
+    <!-- Support line -->
+    {site.supportLine && <p class="support">{site.supportLine}</p>}
 
     <!-- Programs teaser -->
     <section class="section">
@@ -85,7 +81,7 @@ const recent = pubs.filter((p) => p.type !== 'abstract' && p.labLed && !p.featur
         <ul class="plain">
           {recent.map((p) => <PubItem pub={p} memberKeys={memberKeys} piKey={piKey} compact />)}
         </ul>
-        <p><a class="more" href={url('/publications/')}>All {paperCount(pubs.length)} publications →</a></p>
+        <p><a class="more" href={url('/publications/')}>All publications →</a></p>
       </div>
     </section>
   </div>
@@ -108,12 +104,8 @@ const recent = pubs.filter((p) => p.type !== 'abstract' && p.labLed && !p.featur
   .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
   .hero-team { width: 100%; max-width: 460px; justify-self: center; }
 
-  /* Numbers strip */
-  .numbers { list-style: none; margin: 0 0 1rem; padding: 1.4rem 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 1rem; border-top: 1px solid var(--ink); }
-  @media (min-width: 760px) { .numbers { grid-template-columns: repeat(4, 1fr); } }
-  .numbers li { display: flex; flex-direction: column; gap: 0.15rem; }
-  .numbers .n { font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1; color: var(--ink); }
-  .numbers .l { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); }
+  /* Support line */
+  .support { margin: 0 0 1rem; padding: 1.1rem 0; border-top: 1px solid var(--ink); font-family: var(--sans); font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); }
 
   /* Programs teaser */
   .programs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }

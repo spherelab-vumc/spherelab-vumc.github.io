@@ -50,15 +50,9 @@ home:
     news: { title: "News", count: 4 }
     recent: { title: "Recent papers", count: 5 }
 
-# Numbers strip on the Home page. "auto:..." values are computed from the data:
-#   auto:publications (all works), auto:peer-reviewed (journal + conference), auto:preprints,
-#   auto:lab-led, auto:members (current, non-alumni)
-#   Paper counts of 100 or more display rounded down to the nearest 10 with a "+" (e.g. 103 -> 100+).
-stats:
-  - { value: "auto:publications", label: "publications" }
-  - { value: "auto:lab-led", label: "lab-led papers" }
-  - { value: "$14M+", label: "research led or co-led" }
-  - { value: "auto:members", label: "current members" }
+# One line under the Home page headline, in place of a numbers strip (remove it to hide the line).
+# Awarded funding only: this file is public.
+supportLine: "Funded by the National Cancer Institute (including an R37 MERIT Award), ARPA-H, the American Heart Association, and other NIH institutes"
 
 # ── Research page ───────────────────────────────────────────────────────────
 research:

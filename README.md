@@ -25,7 +25,7 @@ Press `Ctrl + C` in Terminal to stop it.
 |---|---|
 | Change lab name, subtitle, contact, links, main menu | `src/data/site.yaml` (Identity, Contact, Main menu sections) |
 | Change the Home page headline, buttons, section titles, or how many items they show | `src/data/site.yaml` → `home:` |
-| Change the Home page numbers strip | `src/data/site.yaml` → `stats:` |
+| Change the funding line under the Home page headline | `src/data/site.yaml` → `supportLine:` |
 | Change the Research page headline, "Supported by" line, funder abbreviations | `src/data/site.yaml` → `research:` |
 | Edit the Teaching page | `src/content/pages/teaching.md` |
 | Edit the Join & Contact text | `src/content/pages/join.md` (contact details come from `site.yaml`) |
