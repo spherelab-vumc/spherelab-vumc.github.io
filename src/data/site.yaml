@@ -40,6 +40,8 @@ home:
   mission: >-
     We learn from the social interactions around health, alongside clinical records, voice, imaging, and omics,
     to predict health behaviors and outcomes, make AI reliable for clinical use, and uncover disease mechanisms.
+    Our work is funded by the National Cancer Institute (including an R37 MERIT Award), ARPA-H, the American Heart
+    Association, and other NIH institutes.
   buttons:
     - { label: "Explore our research", href: "/research/", primary: true }
     - { label: "Join the lab", href: "/join/" }
@@ -50,20 +52,9 @@ home:
     news: { title: "News", count: 4 }
     recent: { title: "Recent papers", count: 5 }
 
-# One line under the Home page headline, in place of a numbers strip (remove it to hide the line).
-# Awarded funding only: this file is public.
-supportLine: "Funded by the National Cancer Institute (including an R37 MERIT Award), ARPA-H, the American Heart Association, and other NIH institutes"
-
 # ── Research page ───────────────────────────────────────────────────────────
 research:
   headline: "People, AI, and Health"
   lede: >-
     Learning from human experience, building AI that reasons reliably, and grounding findings in clinical and
     molecular evidence.
-  # Funders listed in the "Supported by" line at the bottom of the Research page.
-  # Remove this list to generate it automatically from src/data/funding.yaml.
-  supportedBy: ["National Institutes of Health (NCI, NHGRI, NLM, OD)", "ARPA-H", "American Heart Association"]
-  # Short funder names used in the grant labels on each research direction
-  funderAbbreviations:
-    "National Cancer Institute": "NCI"
-    "American Heart Association": "AHA"

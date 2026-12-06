@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PubItem from '../../components/PubItem.astro';
 import PersonCard from '../../components/PersonCard.astro';
 import { render } from 'astro:content';
-import { loadAll, directionStats, roman, url, programColor, type Direction } from '../../lib/data';
+import { loadAll, directionMembers, roman, url, programColor, type Direction } from '../../lib/data';
 
 export async function getStaticPaths() {
   const { directions } = await loadAll();
@@ -15,11 +15,9 @@ const { people, programs, directions, pubs, memberKeys, piKey } = all;
 const { Content } = await render(direction);
 const program = programs.find((p) => p.id === direction.data.program)!;
 const pIndex = programs.indexOf(program);
-const s = directionStats(direction.id, all);
-// Below this many papers, show only the start year so a young direction doesn't read as thin.
-const MIN_PAPERS_FOR_COUNTS = 5;
+const memberIds = directionMembers(direction.id, all);
 const papers = pubs.filter((p) => p.directions.includes(direction.id));
-const team = people.filter((p) => s.members.includes(p.id) && p.data.role !== 'alumni');
+const team = people.filter((p) => memberIds.includes(p.id) && p.data.role !== 'alumni');
 const i = directions.findIndex((d) => d.id === direction.id);
 const prev = directions[i - 1], next = directions[i + 1];
 ---
@@ -31,19 +29,9 @@ const prev = directions[i - 1], next = directions[i + 1];
           <a href={url('/research/')}>Research</a> ·
           <a href={url(`/research/#program-${program.id}`)}>Program {roman(program.data.number)}: {program.data.short}</a>
         </p>
-        <h1><span class="dn">D{direction.data.number}</span>{direction.data.title}</h1>
+        <h1>{direction.data.title}</h1>
         <p class="lede">{direction.data.summary}</p>
       </div>
-      <aside class="sidenote">
-        {s.total >= MIN_PAPERS_FOR_COUNTS ? (
-          <p><strong>{s.led}</strong> lab-led · <strong>{s.collab}</strong> collaborative papers, {s.first}–{s.last}</p>
-        ) : s.total > 0 && (
-          <p>Publishing since <strong>{s.first}</strong></p>
-        )}
-        {s.grants.map((g) => (
-          <p><strong>{g.funder}</strong><br />{g.title} ({g.role})</p>
-        ))}
-      </aside>
     </header>
 
     <section class="section folio"><div class="prose"><Content /></div></section>
@@ -51,7 +39,7 @@ const prev = directions[i - 1], next = directions[i + 1];
     {direction.data.questions.length > 0 && (
       <section class="section folio">
         <div>
-          <div class="section-head"><span class="section-num">Q</span><h2>Questions we ask</h2></div>
+          <div class="section-head"><h2>Questions we ask</h2></div>
           <ol class="qs">{direction.data.questions.map((q) => <li>{q}</li>)}</ol>
         </div>
       </section>
@@ -59,7 +47,7 @@ const prev = directions[i - 1], next = directions[i + 1];
 
     {team.length > 0 && (
       <section class="section">
-        <div class="section-head"><span class="section-num">{team.length}</span><h2>People</h2></div>
+        <div class="section-head"><h2>People</h2></div>
         <div class="grid">
           {team.map((p) => <PersonCard person={p} />)}
         </div>
@@ -67,13 +55,13 @@ const prev = directions[i - 1], next = directions[i + 1];
     )}
 
     <section class="section">
-      <div class="section-head"><span class="section-num">{papers.length}</span><h2>Papers</h2></div>
+      <div class="section-head"><h2>Papers</h2></div>
       <ul class="plain">{papers.map((p) => <PubItem pub={p} memberKeys={memberKeys} piKey={piKey} />)}</ul>
     </section>
 
     <nav class="pager" aria-label="Other directions">
-      {prev ? <a href={url(`/research/${prev.id}/`)}>← D{prev.data.number} {prev.data.short}</a> : <span />}
-      {next ? <a href={url(`/research/${next.id}/`)}>D{next.data.number} {next.data.short} →</a> : <span />}
+      {prev ? <a href={url(`/research/${prev.id}/`)}>← {prev.data.short}</a> : <span />}
+      {next ? <a href={url(`/research/${next.id}/`)}>{next.data.short} →</a> : <span />}
     </nav>
   </div>
 </Base>
@@ -81,9 +69,7 @@ const prev = directions[i - 1], next = directions[i + 1];
 <style>
   .page-head { padding: 4rem 0 2rem; }
   .page-head h1 { margin: 0.6rem 0 1.2rem; }
-  .dn { display: block; font-family: var(--mono); font-size: 0.9rem; color: var(--c-ink); margin-bottom: 0.4rem; letter-spacing: 0; }
   .kicker a { color: inherit; }
-  .sidenote { border-left-color: var(--c); }
   .qs { padding-left: 1.4rem; }
   .qs li { font-size: 1.2rem; font-style: italic; color: var(--ink-2); margin-bottom: 0.6rem; }
   .qs li::marker { font-family: var(--mono); font-size: 0.8rem; color: var(--c-ink); font-style: normal; }

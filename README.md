@@ -25,8 +25,7 @@ Press `Ctrl + C` in Terminal to stop it.
 |---|---|
 | Change lab name, subtitle, contact, links, main menu | `src/data/site.yaml` (Identity, Contact, Main menu sections) |
 | Change the Home page headline, buttons, section titles, or how many items they show | `src/data/site.yaml` → `home:` |
-| Change the funding line under the Home page headline | `src/data/site.yaml` → `supportLine:` |
-| Change the Research page headline, "Supported by" line, funder abbreviations | `src/data/site.yaml` → `research:` |
+| Change the Research page headline and intro | `src/data/site.yaml` → `research:` |
 | Edit the Teaching page | `src/content/pages/teaching.md` |
 | Edit the Join & Contact text | `src/content/pages/join.md` (contact details come from `site.yaml`) |
 | Add a new lab member | Copy any file in `src/content/people/`, rename it (e.g. `jane-doe.md`), edit it. Roles: pi, postdoc, staff, phd, undergrad, alumni |
@@ -38,7 +37,7 @@ Press `Ctrl + C` in Terminal to stop it.
 | Add a news item | Add a file to `src/content/news/` (copy an existing one) |
 | Edit a research program | `src/content/programs/<program>.md` |
 | Edit or add a research direction | `src/content/directions/<direction>.md` (set `program:` to its program) |
-| Add or update a grant | `src/data/funding.yaml` (awarded grants only, as this file is public) |
+| Add or update a grant | `src/data/funding.yaml` (awarded grants only, as this file is public; kept as a record, not shown on the site) |
 
 ### Text pages (Teaching, Join & Contact)
 
@@ -82,15 +81,15 @@ Each paper is one line in `src/data/publications.yaml`:
   - Up to 3 featured papers: three cards side by side.
   - 4 or more: the row becomes a slider (swipe or trackpad, or the ‹ › arrows; a counter shows "1–3 of 6").
     It never moves on its own.
-- `directions`: one or more direction ids (the file names in `src/content/directions/`). The **first one is the
-  primary direction**, which decides where the paper is counted on the Research page. Use `[]` for
+- `directions`: one or more direction ids (the file names in `src/content/directions/`). The paper is listed on
+  each of those directions' pages. Use `[]` for
   collaborations outside the lab's programs.
   Current ids: `treatment-adherence`, `online-communities`, `llm-reliability`, `clinical-speech`,
   `medical-imaging`, `clinical-workflows`, `single-cell-omics`, `genetic-association`.
 - Lab members are recognized automatically from author names, highlighted, and linked to their profiles.
 - **Lab-led vs. collaboration is computed automatically:** a paper is lab-led if the PI (`pi` in
   `src/data/site.yaml`) is first or last author, or a lab member is first author.
-- The Research page program columns, the "Who works on what" map, people pages, and all counts
+- The Research page (including who works on each direction), the "Who works on what" map, and people pages
   update by themselves.
   If you mistype an id, the build stops and tells you which paper and which id.
 
@@ -100,7 +99,7 @@ Each paper is one line in `src/data/publications.yaml`:
 programs (src/content/programs/)          3 headline programs, shown on the home page
    └── directions (src/content/directions/)   8 concrete directions, each names its program
          └── papers (src/data/publications.yaml)   each paper lists its directions
-grants (src/data/funding.yaml)             each direction lists the grant ids that support it
+grants (src/data/funding.yaml)             each direction lists the grant ids that support it (record only)
 ```
 
 To add a ninth direction, add one file to `src/content/directions/`, then tag papers with its id.

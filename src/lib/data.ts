@@ -24,7 +24,6 @@ export interface Site {
   contact: { email: string; address: string[] };
   links: SiteLink[];
   nav: { href: string; label: string }[];
-  supportLine?: string;
   home: {
     headline: string;
     mission?: string;
@@ -34,8 +33,6 @@ export interface Site {
   research?: {
     headline: string;
     lede?: string;
-    supportedBy?: string[];
-    funderAbbreviations?: Record<string, string>;
   };
 }
 
@@ -72,16 +69,6 @@ export interface Publication {
 export type Person = CollectionEntry<'people'>;
 export type Program = CollectionEntry<'programs'>;
 export type Direction = CollectionEntry<'directions'>;
-
-export interface DirectionStats {
-  led: number;
-  collab: number;
-  total: number;
-  first: number;
-  last: number;
-  members: string[]; // person slugs with papers in this direction
-  grants: Grant[];
-}
 
 export const site = readYaml<Site>('site.yaml');
 
@@ -229,27 +216,13 @@ export async function loadAll(): Promise<All> {
 }
 
 // ---------- derived statistics (never typed by hand) ----------
-/** Counts for one direction, by primary direction only, so every paper is counted once. */
-export function directionStats(id: string, all: All): DirectionStats {
-  const mine = all.pubs.filter((p) => p.directions[0] === id);
-  const years = mine.map((p) => p.year);
+/** Lab members (slugs, PI excluded) who work on a direction: co-authors of its papers, plus anyone listing it in `directions:`. */
+export function directionMembers(id: string, all: All): string[] {
   const members = new Set<string>();
   for (const p of all.pubs) if (p.directions.includes(id)) p.members.forEach((m) => members.add(m));
-  const d = all.directions.find((x) => x.id === id)!;
-  const grants = d.data.funding.map((g) => all.grants.find((x) => x.id === g)!).filter(Boolean);
-  return {
-    led: mine.filter((p) => p.labLed).length,
-    collab: mine.filter((p) => !p.labLed).length,
-    total: mine.length,
-    first: years.length ? Math.min(...years) : 0,
-    last: years.length ? Math.max(...years) : 0,
-    members: [...members],
-    grants,
-  };
+  for (const p of all.people) if (p.data.role !== 'pi' && p.data.directions.includes(id)) members.add(p.id);
+  return all.people.map((p) => p.id).filter((s) => members.has(s)); // people order: role, then `order`, then name
 }
-
-/** Papers outside every direction ("Other collaborations"). */
-export const unassigned = (all: All) => all.pubs.filter((p) => p.directions.length === 0);
 
 /** Directions a person works on, weighted by paper count. */
 export function personDirections(person: Person, pubs: Publication[]): Map<string, number> {

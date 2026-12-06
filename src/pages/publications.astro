@@ -36,7 +36,7 @@ const scholar = linkById('scholar');
         <span class="label">Direction</span>
         <select data-direction>
           <option value="">All directions</option>
-          {directions.map((d) => <option value={d.id}>D{d.data.number}. {d.data.title}</option>)}
+          {directions.map((d) => <option value={d.id}>{d.data.title}</option>)}
           <option value="__other">Other collaborations</option>
         </select>
       </label>

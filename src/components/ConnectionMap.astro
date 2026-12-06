@@ -79,7 +79,7 @@ const payload = {
             <title>{t.data.title}</title>
             <rect x={-6} y={-rowH / 2} width={W - xR + 2} height={rowH} class="hit" />
             <circle r="8" style={`stroke: ${progColor.get(t.data.program)}; fill: color-mix(in srgb, ${progColor.get(t.data.program)} 18%, var(--paper))`} />
-            <text x="16" dy="0.35em"><tspan class="num">D{t.data.number}</tspan> {t.data.short}</text>
+            <text x="16" dy="0.35em">{t.data.short}</text>
           </g>
         ))}
       </g>
@@ -198,7 +198,6 @@ const payload = {
   .node.theme circle { fill: var(--accent-soft); }
   .node text { font-family: var(--sans); font-size: 15px; fill: var(--ink-2); transition: fill 0.2s, opacity 0.2s; }
   .node.theme text { font-family: var(--serif); font-size: 16px; fill: var(--ink); }
-  .node .num { font-family: var(--mono); font-size: 12px; fill: var(--accent); }
   .node.alum text { font-style: italic; fill: var(--muted); }
   svg.focus .node:not(.on) text { opacity: 0.35; }
   .node.on circle, .node[aria-pressed='true'] circle { fill: var(--accent); }
